@@ -1,4 +1,4 @@
-Спеллы для [куклоскрипта](http://www.freedollchan.org/scripts).
+Спеллы для [куклоскрипта](https://wagonofdoubt.github.io/Dollchan-Extension-Tools/ru/).
 
 ### Заменяет всех чмононимов на кукарекающих петухов
 
