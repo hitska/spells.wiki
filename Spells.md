@@ -1,10 +1,13 @@
 Спеллы для [куклоскрипта](https://wagonofdoubt.github.io/Dollchan-Extension-Tools/ru/).
 
-### Заменяет всех чмононимов на кукарекающих петухов
+#### Переименовывает в [/soc/](https://2ch.hk/soc/) всех чмононимов на петухов, а сами посты скрывает.
 
-`!#exph[soc](/post__trip/) &`
-`(#name(Аноним) | #name(Питух))`
+```
+// Скрываем в соц все посты (не треды), не имеющие трипкодов или имён.
+// К сожалению, Шинкублядь так и не поправила свой скрипт и спелл #trip на сосаче не работает как надо.
+#all[soc] & !#op & !#exph(/post__trip/) & (#name(Аноним) | #name(Питух))
 
-`#rep[soc](/<span class="post__anon">Аноним<\/span>\s*<span class="post__time">([\s\S]*?)<article id="([\S]*?)" class="([\s\S]*?)">([\s\S]*?)<\/article>/mg,<span class="post__anon">Питух</span><span class="post__time"><article id="" class=""><a href="https://youtu.be/WkUmIFIsY8k" target="_blank" rel="nofollow noopener noreferrer" class="de-video-link de-ytube">https://youtu.be/WkUmIFIsY8k</a><span href="#" class="media-expand-button">[РАСКРЫТЬ]</span></article>)`
-
-`#rep[soc](/<a href="mailto:sage" class="post__email">Аноним<\/a>\s*<span class="post__time">([\s\S]*?)<article id="([\S]*?)" class="([\s\S]*?)">([\s\S]*?)<\/article>/mg,<a href="mailto:sage" class="post__email">Питух</a><span class="post__time"><article id="" class=""><a href="https://youtu.be/WkUmIFIsY8k" target="_blank" rel="nofollow noopener noreferrer" class="de-video-link de-ytube">https://youtu.be/WkUmIFIsY8k</a><span href="#" class="media-expand-button">[РАСКРЫТЬ]</span></article>)`
+// Меняем "Аноним" в заголовках постов на "Питух".
+#rep[soc](/>Аноним<\/span>/mg, >Питух</span>)
+#rep[soc](/class="post__email">Аноним<\/a>/mg, class="post__email">Питух</a>)
+```
